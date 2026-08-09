@@ -1,0 +1,47 @@
+API ENDPOINTS
+POST http://127.0.0.1:8000/api/token/(acceses token)
+{
+  "username": "Selemeni",
+  "password": "Admin006"
+}
+
+Create Request (Citizen submits a request)
+POST http://127.0.0.1:8000/api/requests/create/
+{
+  "citizen_id": 1,
+  "description": "Water leakage near main road",
+  "location": "Stone Town, Zanzibar"
+}
+
+List Requests (Citizen/Admin/Technician views requests)
+GET http://127.0.0.1:8000/api/requests/
+
+Update Request (Technician/Admin updates status)
+PUT http://127.0.0.1:8000/api/requests/1/update/
+{
+  "citizen_id": 1,
+  "description": "Water leakage near main road",
+  "location": "Stone Town, Zanzibar",
+  "status": "Resolved"
+}
+
+Create Leakage Report (Sensor/Admin submits report)
+POST http://127.0.0.1:8000/api/reports/create/
+{
+  "sensor_id": "SENSOR-001",
+  "location": "Stone Town, Zanzibar",
+  "status": "Unverified"
+}
+
+List Leakage Reports
+GET http://127.0.0.1:8000/api/reports/
+
+Link Report to Request
+POST http://127.0.0.1:8000/api/links/create/
+{
+  "report": 1,
+  "request": 1
+}
+
+List Report‑Request Links
+GET http://127.0.0.1:8000/api/links/

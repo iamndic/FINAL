@@ -1,0 +1,11 @@
+OPEEN DATA BASE IN CMD :psql -U postgres -d leakage_system_db
+LIST TABLES :\dt
+CHECK SPECIFIC TABLE : \d TABLENAME;
+CHECK ALL SCHEMAS : \dt *.*
+
+"C:\Program Files\PostgreSQL\18\bin\pg_ctl.exe" start -D "C:\Program Files\PostgreSQL\18\data"
+
+VERIFY CONNECTION: psql -U postgres -W
+CONFIRM TABLES: \c leakage_system_db;
+\dt;
+

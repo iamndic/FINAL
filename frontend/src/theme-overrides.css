@@ -1,0 +1,36 @@
+/* Theme overrides (conservative): only fix visibility issues without forcing global green theme */
+
+/* Keep default page background (do not force green across the site). Keep body text dark for readability. */
+body {
+  background-color: initial;
+  color: #0b0b0b; /* blackish text for general content */
+}
+
+/* Do NOT override .text-white - leave components that rely on white text (dark headers/sidebars) intact */
+
+/* Ensure dark gradient areas (sidebars, hero headers) preserve white text for contrast */
+.bg-gradient-to-br.from-primary-600.to-teal-500,
+.bg-gradient-to-b.from-primary-600.to-primary-700,
+.bg-gradient-to-br.from-primary-50.via-white.to-teal-50,
+aside[class*="bg-gradient"] {
+  color: #ffffff !important; /* white text on dark/colored backgrounds */
+}
+
+/* Keep link color readable but don't force across the board */
+a { color: inherit; }
+
+/* Borders and focus accents: prefer green-ish accents but no heavy background changes */
+.border-primary-500, .border-primary-600, .focus\:border-primary-500:focus { border-color: #2f855a !important; }
+.focus\:ring-primary-100:focus, .focus\:ring-primary-500:focus { box-shadow: 0 0 0 3px rgba(46, 160, 85, 0.12) !important; }
+
+/* Inputs: ensure text is visible and borders subtle */
+input, textarea, select {
+  color: #0b0b0b;
+  border-color: #e6f4ea !important;
+}
+
+/* Buttons: leave Tailwind defaults; only ensure buttons with explicit white text remain readable */
+button, .btn, .button { color: inherit; }
+
+/* Small helper: if any element explicitly sets text-white on dark background, keep it white */
+.text-white { color: #ffffff !important; }
