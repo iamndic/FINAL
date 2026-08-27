@@ -10,12 +10,13 @@ export default function ContactUs() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Simulate submission
+    const subject = encodeURIComponent(form.subject.trim() || "WaterLeak Support Request");
+    const body = encodeURIComponent(
+      `Name: ${form.name.trim()}\nEmail: ${form.email.trim()}\n\n${form.message.trim()}`
+    );
+    window.location.assign(`mailto:support@waterleak.local?subject=${subject}&body=${body}`);
     setSubmitted(true);
-    setTimeout(() => {
-      setForm({ name: "", email: "", subject: "", message: "" });
-      setSubmitted(false);
-    }, 3000);
+    setForm({ name: "", email: "", subject: "", message: "" });
   };
 
   return (
@@ -58,9 +59,9 @@ export default function ContactUs() {
               {/* Social */}
               <Card icon="🌐" title="Follow Us" className="text-left">
                 <div className="flex gap-3 mt-2">
-                  <a href="#" className="text-emerald-600 hover:text-emerald-700 font-semibold text-sm">Facebook</a>
-                  <a href="#" className="text-emerald-600 hover:text-emerald-700 font-semibold text-sm">Twitter</a>
-                  <a href="#" className="text-emerald-600 hover:text-emerald-700 font-semibold text-sm">Instagram</a>
+                  <span className="text-emerald-600 font-semibold text-sm">Facebook</span>
+                  <span className="text-emerald-600 font-semibold text-sm">Twitter</span>
+                  <span className="text-emerald-600 font-semibold text-sm">Instagram</span>
                 </div>
               </Card>
             </div>
@@ -76,7 +77,7 @@ export default function ContactUs() {
 
               {submitted && (
                 <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg">
-                  <p className="text-green-700 font-medium">✓ Thank you! Your message has been sent successfully.</p>
+                  <p className="text-green-700 font-medium">✓ Your email app was opened to send the message.</p>
                 </div>
               )}
 
@@ -147,7 +148,7 @@ export default function ContactUs() {
 
           <div className="grid md:grid-cols-2 gap-6">
             <Card title="How do I report a leak?" className="text-left">
-              <p className="text-gray-600">Sign up for an account, log in, and use the "Report Leak" feature. Provide the location and description of the leak, and optionally attach a photo.</p>
+              <p className="text-gray-600">Sign in to your account, then use the "Report Leak" feature with the location and description of the leak.</p>
             </Card>
 
             <Card title="What is the response time?" className="text-left">

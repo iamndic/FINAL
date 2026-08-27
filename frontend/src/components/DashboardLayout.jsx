@@ -135,9 +135,9 @@ export default function DashboardLayout({ title, children }) {
             <div>
               <h4 className="text-white font-semibold mb-4">Features</h4>
               <ul className="space-y-2 text-sm">
-                <li><a href="#" className="hover:text-emerald-400 transition">Report Leaks</a></li>
-                <li><a href="#" className="hover:text-emerald-400 transition">Track Status</a></li>
-                <li><a href="#" className="hover:text-emerald-400 transition">Community Map</a></li>
+                <li><span className="text-gray-400">Report Leaks</span></li>
+                <li><span className="text-gray-400">Track Status</span></li>
+                <li><span className="text-gray-400">Community Map</span></li>
               </ul>
             </div>
 
@@ -145,9 +145,9 @@ export default function DashboardLayout({ title, children }) {
             <div>
               <h4 className="text-white font-semibold mb-4">Legal</h4>
               <ul className="space-y-2 text-sm">
-                <li><a href="#" className="hover:text-emerald-400 transition">Privacy Policy</a></li>
-                <li><a href="#" className="hover:text-emerald-400 transition">Terms of Service</a></li>
-                <li><a href="#" className="hover:text-emerald-400 transition">About Us</a></li>
+                <li><span className="text-gray-400">Privacy Policy</span></li>
+                <li><span className="text-gray-400">Terms of Service</span></li>
+                <li><span className="text-gray-400">About Us</span></li>
               </ul>
             </div>
           </div>
@@ -156,9 +156,9 @@ export default function DashboardLayout({ title, children }) {
           <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
             <p className="text-sm text-gray-400">© 2026 WaterLeak. All rights reserved.</p>
             <div className="flex gap-4 mt-4 md:mt-0">
-              <a href="#" className="text-gray-400 hover:text-emerald-400 transition">Facebook</a>
-              <a href="#" className="text-gray-400 hover:text-emerald-400 transition">Twitter</a>
-              <a href="#" className="text-gray-400 hover:text-emerald-400 transition">LinkedIn</a>
+              <span className="text-gray-400">Facebook</span>
+              <span className="text-gray-400">Twitter</span>
+              <span className="text-gray-400">LinkedIn</span>
             </div>
           </div>
         </div>

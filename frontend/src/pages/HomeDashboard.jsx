@@ -127,7 +127,7 @@ export default function HomeDashboard() {
             <div className="text-5xl mb-4">📍</div>
             <h3 className="text-xl font-bold text-gray-900 mb-3">Report a Leak</h3>
             <p className="text-gray-600">
-              Citizens easily report water leaks with location details and optional photos for quick identification.
+              Citizens report water leaks with clear location and description details for quick identification.
             </p>
             <div className="mt-4 text-emerald-600 font-semibold">Step 1</div>
           </Card>
@@ -260,7 +260,7 @@ export default function HomeDashboard() {
         <div className="grid md:grid-cols-2 gap-8">
           <Card title="How do I report a leak?" className="text-left">
             <p className="text-gray-600">
-              Sign up, log in, and navigate to "Report Leak" in your dashboard. Provide the location, description, and optional photo. Submit and our team will review it immediately.
+              Sign in and navigate to "Report Leak" in your dashboard. Provide the location and description, then submit for review.
             </p>
           </Card>
 
