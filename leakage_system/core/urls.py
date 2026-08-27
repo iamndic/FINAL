@@ -2,12 +2,16 @@ from django.urls import path
 from .views import NotificationListView, NotificationUpdateView
 from .views import (
     RequestCreateView, RequestListView, RequestUpdateView,
-    SensorCreateView, SensorListView,
+    SensorCreateView, SensorListView, SensorRetrieveUpdateDestroyView,
     LeakageReportCreateView, LeakageReportListView,
     ReportRequestLinkCreateView, ReportRequestLinkListView
 )
 # Additional API views implemented in api_extra.py
-from .api_extra import UserListCreateView, UserRetrieveUpdateDestroyView, NotificationCreateView, UserMeView
+from .api_extra import (
+    UserListCreateView, UserRetrieveUpdateDestroyView, NotificationCreateView, UserMeView,
+    ForgotPasswordView, ResetPasswordView
+)
+
 
 urlpatterns = [
     # Requests
@@ -18,6 +22,9 @@ urlpatterns = [
     # Sensors
     path('sensors/', SensorListView.as_view(), name='sensor_list'),
     path('sensors/create/', SensorCreateView.as_view(), name='sensor_create'),
+    path('sensors/<int:pk>/', SensorRetrieveUpdateDestroyView.as_view(), name='sensor_detail'),
+    path('sensors/<int:pk>/update/', SensorRetrieveUpdateDestroyView.as_view(), name='sensor_update'),
+
 
     # Leakage Reports
     path('reports/', LeakageReportListView.as_view(), name='report_list'),
@@ -38,4 +45,8 @@ urlpatterns = [
     path('users/me/', UserMeView.as_view(), name='user_me'),
     path('users/<int:pk>/', UserRetrieveUpdateDestroyView.as_view(), name='user_detail'),
 
+    # Password Recovery & Reset
+    path('auth/forgot-password/', ForgotPasswordView.as_view(), name='auth_forgot_password'),
+    path('auth/reset-password/', ResetPasswordView.as_view(), name='auth_reset_password'),
 ]
+

@@ -70,6 +70,12 @@ class SensorListView(generics.ListAPIView):
     serializer_class = SensorSerializer
     permission_classes = [IsAuthenticated, IsAdmin | IsTechnician]
 
+class SensorRetrieveUpdateDestroyView(generics.RetrieveUpdateDestroyAPIView):
+    queryset = Sensor.objects.all()
+    serializer_class = SensorSerializer
+    permission_classes = [IsAuthenticated, IsAdmin]
+
+
 
 # Leakage Reports
 class LeakageReportCreateView(generics.CreateAPIView):
@@ -104,9 +110,11 @@ class NotificationListView(generics.ListAPIView):
         return Notification.objects.filter(recipient=self.request.user)
 
 class NotificationUpdateView(generics.UpdateAPIView):
-    queryset = Notification.objects.all()
     serializer_class = NotificationSerializer
     permission_classes = [IsAuthenticated]
+
+    def get_queryset(self):
+        return Notification.objects.filter(recipient=self.request.user)
 
     def perform_update(self, serializer):
         serializer.save(is_read=True)

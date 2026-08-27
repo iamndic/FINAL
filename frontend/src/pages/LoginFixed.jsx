@@ -101,7 +101,7 @@ export default function Login() {
                 <input type="checkbox" className="w-4 h-4 rounded border-gray-300 text-emerald-600" />
                 <span className="text-gray-700">Remember me</span>
               </label>
-              <a href="#" className="text-emerald-600 hover:text-emerald-700 font-semibold">Forgot password?</a>
+              <Link to="/forgot-password" className="text-emerald-600 hover:text-emerald-700 font-semibold">Forgot password?</Link>
             </div>
 
             <Button

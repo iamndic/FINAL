@@ -71,6 +71,10 @@ class LeakageReportSerializer(serializers.ModelSerializer):
         fields = ['id', 'sensor', 'sensor_id', 'detected_at', 'status']
 
 class ReportRequestLinkSerializer(serializers.ModelSerializer):
+    report_details = LeakageReportSerializer(source='report', read_only=True)
+    request_details = RequestSerializer(source='request', read_only=True)
+
     class Meta:
         model = ReportRequestLink
-        fields = ['id', 'report', 'request']
+        fields = ['id', 'report', 'request', 'report_details', 'request_details']
+
